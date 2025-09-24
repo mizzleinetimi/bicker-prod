@@ -1,0 +1,11 @@
+# Netlify build settings
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# This rule ensures that all paths are served by index.html,
+# allowing the client-side router to handle them.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
