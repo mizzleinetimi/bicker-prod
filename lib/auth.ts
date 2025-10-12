@@ -1,5 +1,6 @@
 import { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
+import { Session } from "inspector/promises";
 
 export interface AuthUser {
     id: string;
@@ -12,6 +13,14 @@ export interface AuthUser {
 export const getCurrentUser = async (): Promise<User | null> => {
     const { data: { user } } = await supabase.auth.getUser()
     return user
+}
+
+// Listen to auth state changes
+export const onAuthStateChange = (callback: (user: User | null) => void) => {
+    return supabase.auth.onAuthStateChange((event, session) => {
+        console.log('🔐 Auth state changed:', event, session?.user?.email);
+        callback(session?.user || null);
+    })
 }
 
 // Check anonymous user bick count
