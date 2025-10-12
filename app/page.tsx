@@ -33,7 +33,7 @@ export default function Home() {
 
             <p className="text-xl text-white/80 max-w-2xl mx-auto mb-12 leading-relaxed">
               Turn any video moment into a shareable audio clip, or upload audio files directly.
-              Perfect for group chats, Discord reactions, and those "you have to hear this" moments.
+              Perfect for group chats, Discord reactions, and those &quot;you have to hear this&quot; moments.
             </p>
 
             {/* Safari Notice */}
@@ -146,7 +146,7 @@ export default function Home() {
                   <MessageCircle className="w-5 h-5 text-bickqr-yellow" />
                   <h3 className="font-semibold">Group Chat Reactions</h3>
                 </div>
-                <p className="text-white/70 text-sm">That perfect "bruh" moment or epic fail sound</p>
+                <p className="text-white/70 text-sm">That perfect &quot;bruh&quot; moment or epic fail sound</p>
               </div>
 
               <div className="bg-gray-900 rounded-2xl p-6 border border-gray-800">
