@@ -2,6 +2,7 @@ import Link from "next/link";
 import BoltBadge from "@/components/BoltBadge";
 import Logo from "@/components/Logo";
 import { ArrowRight, MessageCircle, Music, Share2, TrendingUp, Upload, Video, Volume2, Zap } from "lucide-react";
+import { AudioFormatSupport, DropFormatSupport, SafariNotice, VideoFormatSupport } from "@/features/browser/components/SafariNotice";
 
 export default function Home() {
   return (
@@ -36,18 +37,7 @@ export default function Home() {
             </p>
 
             {/* Safari Notice */}
-            {/* {isSafari && (
-              <div className="max-w-md mx-auto mb-8 p-4 bg-blue-900/50 border border-blue-500 rounded-xl text-blue-200">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-lg">🍎</span>
-                  <span className="font-semibold">Safari User</span>
-                </div>
-                <p className="text-sm">
-                  For the best experience, please use <strong>MP4 videos</strong> and <strong>MP3 audio files</strong>.
-                  Consider using Chrome or Firefox for full feature support.
-                </p>
-              </div>
-            )} */}
+            <SafariNotice />
 
             {/* Main CTA */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
@@ -86,9 +76,7 @@ export default function Home() {
                     <p className="text-gray-400 mb-4">
                       Extract perfect audio moments from video files with our advanced timeline editor.
                     </p>
-                    {/* <div className="text-sm text-gray-500">
-                      {isSafari ? 'MP4 format' : 'MP4, MOV formats'} • Up to 10 seconds
-                    </div> */}
+                    <VideoFormatSupport />
                   </div>
                 </div>
               </Link>
@@ -104,9 +92,7 @@ export default function Home() {
                     <p className="text-gray-400 mb-4">
                       Upload audio files directly and trim them to the perfect length for sharing.
                     </p>
-                    {/* <div className="text-sm text-gray-500">
-                      {isSafari ? 'MP3 format' : 'MP3, WAV, OGG, M4A'} • Trim to 10 seconds
-                    </div> */}
+                    <AudioFormatSupport />
                   </div>
                 </div>
               </Link>
@@ -124,9 +110,7 @@ export default function Home() {
                     <Upload className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">Upload Content</h3>
-                  {/* <p className="text-white/70">
-                    {isSafari ? 'Drop in MP4 videos or MP3 audio files' : 'Drop in video or audio files'}
-                  </p> */}
+                  <DropFormatSupport />
                 </div>
               </div>
 
