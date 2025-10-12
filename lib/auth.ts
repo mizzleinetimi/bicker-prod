@@ -40,6 +40,32 @@ export const signUp = async (email: string, password: string, username?: string)
     if (data.user) {
         resetAnonymousBickCount()
     }
+
+    return data
+}
+
+// Sign in with email and password
+export const signIn = async (email: string, password: string) => {
+    console.log('🔐 Signing in user:', { email });
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+    })
+
+    if (error) {
+        console.error('❌ Sign in error:', error);
+        throw error;
+    }
+
+    console.log('✅ Sign in successful:', data);
+
+    // Reset anonymous bick count when user signs in
+    if (data.user) {
+        resetAnonymousBickCount();
+    }
+
+    return data;
 }
 
 // Sign out
