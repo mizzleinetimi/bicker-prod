@@ -14,6 +14,34 @@ export const getCurrentUser = async (): Promise<User | null> => {
     return user
 }
 
+// Sign up with email and password
+export const signUp = async (email: string, password: string, username?: string) => {
+    console.log('🔐 Signing up user:', { email, username });
+
+    const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+            data: {
+                username: username || email.split("@")[0]
+            }
+        }
+    })
+
+    if (error) {
+        console.error('❌ Sign up error:', error);
+        throw error;
+    }
+
+    console.log('✅ Sign up successful:', data);
+
+    // Reset anonymous bick count when user signs up
+
+    if (data.user) {
+        resetAnonymousBickCount()
+    }
+}
+
 // Sign out
 export const signOut = async () => {
     console.log('🔐 Signing out user');
@@ -58,3 +86,13 @@ export const canCreateAnonymousBick = (): boolean => {
     console.log('🔍 Can create anonymous bick:', canCreate, '(count:', count, ')');
     return canCreate;
 }
+
+// Reset anonymous bick count (when user signs up)
+export const resetAnonymousBickCount = (): void => {
+    try {
+        localStorage.removeItem('anonymous_bick_count');
+        console.log('🧹 Reset anonymous bick count');
+    } catch (error) {
+        console.error('❌ Error resetting anonymous bick count:', error);
+    }
+};
