@@ -1,6 +1,5 @@
 import { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
-import { Session } from "inspector/promises";
 
 export interface AuthUser {
     id: string;
@@ -13,6 +12,20 @@ export interface AuthUser {
 export const getCurrentUser = async (): Promise<User | null> => {
     const { data: { user } } = await supabase.auth.getUser()
     return user
+}
+
+// Sign out
+export const signOut = async () => {
+    console.log('🔐 Signing out user');
+
+    const { error } = await supabase.auth.signOut()
+
+    if (error) {
+        console.error('❌ Sign out error:', error);
+        throw error;
+    }
+
+    console.log('✅ Sign out successful');
 }
 
 // Listen to auth state changes
