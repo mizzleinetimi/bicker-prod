@@ -1,4 +1,4 @@
-"use client"
+// "use client"
 
 import Header from "@/components/Header";
 import { canCreateAnonymousBick, getAnonymousBickCount, getCurrentUser, onAuthStateChange } from "@/lib/auth";
